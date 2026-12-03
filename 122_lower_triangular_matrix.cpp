@@ -1,0 +1,19 @@
+#include <iostream>
+using namespace std;
+int main() {
+    int n;
+    bool lower = true;
+    cout << "Enter size of square matrix: ";
+    cin >> n;
+    int a[10][10];
+    cout << "Enter matrix elements:\n";
+    for (int i = 0; i < n; i++)
+        for (int j = 0; j < n; j++)
+            cin >> a[i][j];
+    for (int i = 0; i < n; i++)
+        for (int j = i + 1; j < n; j++)
+            if (a[i][j] != 0) lower = false;
+    if (lower) cout << "Lower triangular matrix";
+    else cout << "Not a lower triangular matrix";
+    return 0;
+}
